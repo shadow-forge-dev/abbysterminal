@@ -1,0 +1,12 @@
+[package]
+name = "abyss-tui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+abyss-core = { path = "../abyss-core" }
+ratatui = { workspace = true }
+crossterm = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }

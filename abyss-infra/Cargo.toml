@@ -1,0 +1,13 @@
+[package]
+name = "abyss-infra"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+abyss-core = { path = "../abyss-core" }
+async-nats = { workspace = true }
+clickhouse = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+serde_json = { workspace = true }

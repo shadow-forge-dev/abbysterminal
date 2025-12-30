@@ -1,0 +1,12 @@
+[package]
+name = "abyss-store"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+abyss-core = { path = "../abyss-core" }
+abyss-infra = { path = "../abyss-infra" }
+clickhouse = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }

@@ -1,0 +1,38 @@
+[workspace]
+members = [
+    "abyss-core",
+    "abyss-infra",
+    "abyss-tui",
+    "abyss-ingest",
+    "abyss-store",
+    "abyss-exec",
+    "abyss-llm",
+    "abyss-main",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["ABYSS Architect <architect@abyss.terminal>"]
+license = "MIT"
+
+[workspace.dependencies]
+tokio = { version = "1.40", features = ["full"] }
+ratatui = { version = "0.28", features = ["all-widgets", "crossterm"] }
+crossterm = "0.28"
+async-nats = "0.36"
+clickhouse = { version = "0.13", features = ["time"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+thiserror = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+reqwest = { version = "0.12", features = ["json"] }
+futures = "0.3"
+rand = "0.8"
+uuid = { version = "1.10", features = ["v4", "serde"] }
+strum = { version = "0.26", features = ["derive"] }
+strum_macros = "0.26"

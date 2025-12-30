@@ -1,0 +1,38 @@
+services:
+  nats:
+    image: nats:2.10-alpine
+    container_name: abyss-nats
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    command: [ "-js", "-m", "8222" ]
+    volumes:
+      - ./data/nats:/data
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.12
+    container_name: abyss-clickhouse
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - ./data/clickhouse:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: abyss-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./data/ollama:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]
